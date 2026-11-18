@@ -1,4 +1,13 @@
+## 1.5.4
+
+- Standardized the package icon background and OCT wordmark placement to match the original OctoberJemini artwork.
+- Artwork-only package update; mod DLLs and gameplay behavior are unchanged.
+
 # Changelog
+
+## 1.5.3
+- Added prominent bug-report, feature-request and source links to the main mod description.
+- Documentation-only package update; mod binaries are unchanged.
 
 ## 1.5.2
 
@@ -36,6 +45,3 @@
 
 - Initial public beta package: progression-capped creature equipment, regional bounty rewards, persistent lucky vendor stock, and a one-time discovery chime.
 - Chest, clover, and OCT icon; full progression tables.
-
-
-

@@ -1,3 +1,7 @@
+using System.Collections.Generic;
+using System.Linq;
+using System.Reflection;
+
 namespace LocalEpicLootLuckyFinds { internal static class ApiContract { internal static readonly string[] Entries = {
    "E|EpicLoot.Adventure.BountyState|Abandoned|4",
    "E|EpicLoot.Adventure.BountyState|Available|0",
@@ -48,7 +52,6 @@ namespace LocalEpicLootLuckyFinds { internal static class ApiContract { internal
    "M|EpicLoot.GatedItemType.GatedItemTypeHelper|GetGatedItemNameFromItemOrType|True|True|System.String|System.String,EpicLoot.GatedItemType.GatedItemTypeMode",
    "M|EpicLoot.LootDenyList|IsDenied|True|True|System.Boolean|System.String",
    "M|EpicLoot.LootRoller|AnyItemSpawnCheatsActive|True|True|System.Boolean|",
-   "M|EpicLoot.LootRoller|RollLootTableInternal|True|False|System.Void|EpicLoot.LootTable,System.Int32,System.String,UnityEngine.Vector3,EpicLoot.LootRoller/LootOutput",
    "M|EpicLoot.LootRoller|SpawnNormalItem|True|False|System.Void|EpicLoot.LootDrop,System.String,UnityEngine.Vector3,System.Single,EpicLoot.LootRoller/LootOutput",
    "M|EpicLoot.LootRoller|TrySpawnUnidentified|True|False|System.Boolean|EpicLoot.LootDrop,UnityEngine.Vector3&,System.Single,EpicLoot.LootRoller/LootOutput",
    "P|EpicLoot.Adventure.BountyListElement|SetItem|info",
@@ -57,7 +60,6 @@ namespace LocalEpicLootLuckyFinds { internal static class ApiContract { internal
    "P|EpicLoot.Adventure.Feature.GambleAdventureFeature|GetGambleItems|",
    "P|EpicLoot.Adventure.MerchantPanel|OnEnable|",
    "P|EpicLoot.EpicLoot|GetGatedItemTypeMode|",
-   "P|EpicLoot.LootRoller|RollLootTableInternal|lootTable,level,objectName,dropPoint,output",
    "P|EpicLoot.LootRoller|SpawnNormalItem|lootDrop,objectName,dropPoint,luckFactor,output",
    "P|EpicLoot.LootRoller|TrySpawnUnidentified|lootDrop,dropPoint,luckFactor,output",
    "T|EpicLoot.Adventure.AdventureDataManager",
@@ -83,4 +85,30 @@ namespace LocalEpicLootLuckyFinds { internal static class ApiContract { internal
    "T|EpicLoot.LootDrop",
    "T|EpicLoot.LootRoller",
    "T|EpicLoot.LootTable",
-}; } }
+};
+
+  internal static List<string> Check(Assembly assembly) {
+   var failures=Compatibility.Check(assembly,Entries);
+   if(FindRollTarget(assembly)==null)
+    failures.Add("API changed: EpicLoot.LootRoller.RollLootTableInternal (per-table roll)");
+   return failures;
+  }
+
+  // The prefix only consumes objectName. Epic Loot 0.16.1 added an options argument.
+  internal static MethodInfo FindRollTarget(Assembly assembly) {
+   var roller=assembly.GetType("EpicLoot.LootRoller");
+   if(roller==null)return null;
+   const string signature="M|EpicLoot.LootRoller|RollLootTableInternal|True|False|System.Void|EpicLoot.LootTable,System.Int32,System.String,UnityEngine.Vector3,EpicLoot.LootRoller/LootOutput";
+   const string parameters="lootTable,level,objectName,dropPoint,output";
+   var matches=roller.GetMethods(BindingFlags.NonPublic|BindingFlags.Static|BindingFlags.DeclaredOnly)
+    .Where(method=>method.Name=="RollLootTableInternal")
+    .Where(method=>{
+     string key=Compatibility.MethodKey(method);
+     string names=string.Join(",",method.GetParameters().Select(parameter=>parameter.Name));
+     return (key==signature && names==parameters) ||
+      (key==signature+",EpicLoot.LootRollOptions" && names==parameters+",options");
+    }).ToArray();
+   return matches.Length==1?matches[0]:null;
+  }
+ }
+}

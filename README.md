@@ -4,7 +4,7 @@ Make every adventure—and every visit to the trader—a chance to find somethin
 
 Luck Finds adds rare equipment upgrades, special trader offers, and triple-coin bounties to Epic Loot. Ordinary creature equipment follows your boss progression, while lucky finds give you a reason to face tougher enemies and check the bounty board.
 
-**Version 1.5.2 — lucky bounty beta. API/build checks pass on Epic Loot 0.15.1–0.15.4; newer versions are checked at startup. Designed for single-player and the local player hosting a world. Dedicated servers and remote clients are not supported.**
+**Version 1.5.5 — lucky bounty beta. API/build checks cover Epic Loot 0.15.1–0.15.4 and 0.16.1; other versions are checked at startup. Designed for single-player and the local player hosting a world. Dedicated servers and remote clients are not supported.**
 
 ## Lucky chances
 
@@ -133,7 +133,8 @@ This is an independent add-on for Epic Loot, not an official Epic Loot release.
 | Epic Loot release | Status |
 | --- | --- |
 | 0.15.1, 0.15.2, 0.15.3, 0.15.4 | API, compile, and normal-loot patch-pattern checks passed |
-| Newer releases | Allowed when startup API and patch checks pass; gameplay compatibility is not guaranteed |
+| 0.16.1 | API, compile, and normal-loot patch-pattern checks passed |
+| Other releases | Allowed when startup API and patch checks pass; gameplay compatibility is not guaranteed |
 | 0.15.0 | Not verified |
 | 0.13.3 and tested 0.14.x releases | Unsupported: required creature classification and/or loot APIs differ |
 
@@ -143,7 +144,7 @@ The Thunderstore dependency minimum is 0.15.1. Do not downgrade Epic Loot in an 
 
 ### Updating from 1.5.0 or earlier
 
-Version 1.5.2 introduces separate Lucky Gear Chance Percent settings for Creatures, Bounties, and Vendor, defaulting to 1%, 5%, and 5%. Older shared Chance Percent and vendor Lucky Chance Percent keys are no longer used. Existing saved vendor offers keep their outcomes until the next stock refresh. Triple-coin bounties remain at 20%.
+Version 1.5.5 introduces separate Lucky Gear Chance Percent settings for Creatures, Bounties, and Vendor, defaulting to 1%, 5%, and 5%. Older shared Chance Percent and vendor Lucky Chance Percent keys are no longer used. Existing saved vendor offers keep their outcomes until the next stock refresh. Triple-coin bounties remain at 20%.
 
 
 ## Source and support

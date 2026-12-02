@@ -56,7 +56,7 @@ namespace LocalEpicLootLuckyFinds
     if(Decisions==null) throw new MissingFieldException("CreatureSorterRunner.LastDecisions");
     harmony.PatchAll(typeof(Plugin).Assembly);
     ready=true;
-    Logger.LogInfo("Luck Finds 1.5.2 loaded. Lucky gear chances: creatures="+chance.Value+"%, bounties="+bountyChance.Value+"%, vendor="+vendorChance.Value+"%. Lucky bounty coins: 20% chance for 3x coins.");
+    Logger.LogInfo("Luck Finds "+Bootstrap.Version+" loaded. Lucky gear chances: creatures="+chance.Value+"%, bounties="+bountyChance.Value+"%, vendor="+vendorChance.Value+"%. Lucky bounty coins: 20% chance for 3x coins.");
    } catch(Exception ex) { ready=false; harmony.UnpatchSelf(); Logger.LogError("Regional loot inactive: "+ex); }
   }
   void OnDestroy() { harmony?.UnpatchSelf(); if(chimeSource)Destroy(chimeSource); if(chime)Destroy(chime); }
@@ -185,7 +185,7 @@ namespace LocalEpicLootLuckyFinds
   }
   [HarmonyPatch]
   static class ContextPatch {
-   static MethodBase TargetMethod()=>typeof(LootRoller).GetMethods(BindingFlags.NonPublic|BindingFlags.Static).Single(m=>m.Name=="RollLootTableInternal" && m.GetParameters()[0].ParameterType==typeof(LootTable));
+   static MethodBase TargetMethod()=>ApiContract.FindRollTarget(typeof(LootRoller).Assembly);
    static void Prefix(string objectName,out RollContext __state) { __state=context; context=new RollContext { Source=objectName, Bounty=bounty }; }
    static void Finalizer(RollContext __state) { context=__state; }
   }

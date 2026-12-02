@@ -1,3 +1,7 @@
+## 1.5.5
+
+- Restored Luck Finds on Epic Loot 0.16.1 by supporting its updated loot-roll signature. Existing creature, bounty and vendor rules are unchanged.
+
 ## 1.5.4
 
 - Standardized the package icon background and OCT wordmark placement to match the original OctoberJemini artwork.
